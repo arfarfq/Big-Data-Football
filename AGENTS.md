@@ -19,6 +19,39 @@
 - Interpret results, test alternative assumptions, and discuss reliability and limitations.
 - External data is optional; cite its source and explain the relevance of added features.
 
+## Tutorial Methods
+
+Treat the local tutorials as the class baseline. Project sources are `Tutorials/BDMM_Lab1.ipynb`, `Tutorials/BDMM_Lab2.ipynb`, and `Tutorials/BDMM_Lab3.ipynb`; their source cells match the corresponding notebooks in `../Tutorials/Lab_<n>/`. Additional course context comes from Labs 4-7 in that parent folder and Lab 1's supplementary `Cypher.md`, `cheat_sheet.md`, and `setup_reading_graph.cypher`.
+
+| Lab | Methods covered |
+| --- | --- |
+| 1: Neo4j basics | Graph and instance modelling; nodes, labels, properties, relationship direction; Python driver and read/write transactions; schema exploration; `MATCH`, `WHERE`, `RETURN`, ordering and pagination; paths, counts and averages; `CREATE`, `SET`, deletion; fanout and supernodes. Supplementary files cover `MERGE`, parameters, `WITH`, `OPTIONAL MATCH`, and bounded variable-length paths. |
+| 2: Cypher analysis | Aggregation and ranking; `DISTINCT`, `collect`, `UNWIND`; multi-pattern queries and Cartesian products; `OPTIONAL MATCH`; numeric and string filters; `WITH`; list predicates such as `all`/`any`. |
+| 3: Graph data science | Schema/property/constraint inspection; in-memory graph projection, listing and dropping; project-run-write workflow; stream/stats/mutate/write modes; PageRank, Label Propagation, Node Similarity, and an introduction to Dijkstra. See details below. |
+| 4: MongoDB basics | BSON documents and collections; PyMongo connections and inspection; find/projection/sort/limit; comparison, logical, nested-field and array queries; insert/update/replace/delete; upserts and update operators. |
+| 5: MongoDB aggregation | Ordered pipelines using `$match`, `$group`, `$project`, `$sort`, `$limit`, `$out`; counts, averages, extrema, rounding, calculated fields, and early filtering. |
+| 6: MongoDB modelling | `$unwind`, `$lookup`, `$set`/`$addFields`, `$merge`; embedded, referenced, and hybrid models; query-dependent modelling tradeoffs and equivalent analyses across models; index/explain examples. |
+| 7: MongoDB performance | Single-field, compound and multikey indexes; index prefixes/order and equality-sort-range guidance; explain plans, index vs collection scans, execution statistics; unique/partial/sparse/TTL properties; hiding/removing indexes and write costs. Also modelling patterns, antipatterns, replication, sharding, CAP, and read/write concerns. |
+
+### Lab 3 Baseline
+
+- PageRank: unweighted, transfer-fee weighted, and reversed-direction weighted club graphs; `maxIterations` and `dampingFactor`; stored scores and ranking comparisons.
+- Label Propagation: club communities based on shared players; weighted projections; composite player-count/fee weights and fee normalization; stored community IDs and derived community relationships.
+- Node Similarity: club-to-player-country profiles; Jaccard examples with `topK`; stats, stream and write modes; persisted similarity relationships. Overlap is described as another metric, but the worked calls use Jaccard.
+- Dijkstra: shortest-path concepts and positive weights are introduced; the notebook provides no worked implementation.
+- Lab 7 discusses text indexes, but its example creates an ordinary field index. Distinguish described topics from implemented examples.
+
+### Extend Beyond Class
+
+- The user requires the project to expand beyond the tutorials. Label tutorial baselines, project adaptations, and original extensions explicitly in the notebook and report.
+- Repeating football PageRank, reversing edges, adding fee weights, normalizing fees, running Label Propagation, or producing Jaccard rankings alone does not establish an extension: Lab 3 already covers these.
+- Develop a task-specific extension, such as chronological career outcomes by age/position, acquisition-to-resale analysis, time-window comparisons, or recommendations evaluated against subsequent observed outcomes. These are options, not a confirmed task choice.
+- Compare the extension against a simple baseline, define its measures, report sample sizes and missing-data coverage, and test sensitivity. For temporal evaluation, build scores from earlier data and evaluate on later observations.
+- A new algorithm is optional. Justify any algorithm or tuning through the chosen question and evidence; adding complexity alone is insufficient.
+- Measure both analytical value and query performance. Adapt MongoDB modelling/performance principles where relevant without adding a MongoDB implementation to this Neo4j project.
+- Reconcile tutorial examples with this project's schema: Lab 3 uses `numericFee`; this notebook uses `feeAmount` and `feeCategory`. Verify projection direction, duplicate edges, and weight scales rather than copying examples unchanged.
+- Keep `summary.md` very brief and aligned with the tutorial baseline and extension requirement.
+
 ## Current Work
 
 - The notebook contains graph inspection, duplicate-name checks, season parsing, fee classification, transfer ages, season nodes, club/country summaries, and indexes.
