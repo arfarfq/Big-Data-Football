@@ -7,3 +7,5 @@
 - Next: choose career pathways (1.A) or investments (1.B), then define measurable outcomes.
 
 Details and tutorial sources are in [AGENTS.md](AGENTS.md).
+
+- **Update:** 1.A is confirmed. The notebook now adds chronological career outcomes, supported rankings, later-period validation, sensitivity checks, and performance comparisons. Execute the new cells before reporting findings.

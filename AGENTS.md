@@ -105,3 +105,14 @@ Treat the local tutorials as the class baseline. Project sources are `Tutorials/
 - Google Form: copy the Word text by section and upload the schema visualization plus any optional results image.
 - Word filename: `<group number>_<surname>.doc`, as specified in the brief.
 - The brief also gives `.doc` for the Jupyter notebook, which conflicts with the required notebook format. Keep the notebook as `.ipynb` and verify the intended filename with the instructor or Moodle instructions.
+
+## Confirmed Task and Added Analysis
+
+- The user has chosen **1.A: career pathways**. This supersedes earlier notes that the task is unconfirmed; do not ask them to choose again.
+- Preserve existing notebook content. The user authorized additions only and requested that improvements to the first portion be reported separately.
+- The appended analysis studies young permanent arrivals, their next observed moves, and nominal GBP fee growth within a configurable season horizon.
+- It adds endpoint/identifier checks, one observation per player, coverage reporting, club/country-route rankings, age/position cohorts, a later-period Brier evaluation, sensitivity checks, and direct-link performance comparisons.
+- Growth is a market-demand proxy, not wages or overall career success. Unobserved or ambiguous outcomes must remain distinct from failure.
+- Follow the user's original notebook style: simple sequential Cypher strings passed to the existing `execute_read` / `execute_write` helpers and `pprint`. Avoid new Python helpers, caches, loops, and analysis logic.
+- Reuse prepared seasons, ages, fee fields, and country routes. The added sequence creates only analysis fields and `A1_ENTRY` / `A1_NEXT_TRANSFER` links; reset queries remove only these derived links. The original 75 cells remain unchanged.
+- At implementation time, the Neo4j plugin had no registered database connection. Added cells must be executed against the user's database before claiming live query validation, results, or performance improvements.
